@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 gurmeetgupta22
+
+  DynamicNotch's identity package: a package with nothing in it but this manifest, whose files are DynamicNotch's own folder (its
+  external location). Windows gives DynamicNotch.exe this package's identity, so DynamicNotch may ask to read other apps'
+  notifications and the calendars, as an app from the Store may. Windows 11 registers it only signed (an unsigned
+  package may not start a program), so its Publisher is the subject of the certificate DynamicNotch's releases are signed
+  with: the release workflow writes that (DYNAMICNOTCH_PUBLISHER) and DynamicNotch's version in, packs it (makeappx pack /nv) into
+  DynamicNotch-identity.msix and signs it with DynamicNotch.exe; the setup puts it beside DynamicNotch.exe, and DynamicNotch registers it as it
+  starts (docs/platforms.md). The Publisher here is a build's without a certificate, which only Developer Mode
+  registers (Add-AppxPackage -Register AppxManifest.xml -ExternalLocation <DynamicNotch's folder>), for trying it out.
+
+  The pictures are DynamicNotch's folder's (the setup puts Assets\ beside DynamicNotch.exe): Windows shows them in its privacy
+  settings, beside "DynamicNotch".
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap10 rescap">
+  <Identity Name="gurmeetgupta22.DynamicNotch" Publisher="CN=gurmeetgupta22" Version="0.0.0.0" ProcessorArchitecture="neutral" />
+  <Properties>
+    <DisplayName>DynamicNotch</DisplayName>
+    <PublisherDisplayName>gurmeetgupta22</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Capabilities>
+    <uap:Capability Name="appointments" />
+    <uap3:Capability Name="userNotificationListener" />
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+  </Capabilities>
+  <Applications>
+    <!-- DynamicNotch.exe as it is: a desktop program at medium integrity, not in a container (win32App). -->
+    <Application Id="DynamicNotch" Executable="DynamicNotch.exe" uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <!-- Not listed among the apps: the setup's Start menu entry is DynamicNotch's. -->
+      <uap:VisualElements AppListEntry="none" DisplayName="DynamicNotch" Description="The island at the top of the screen" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+</Package>

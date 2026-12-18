@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 gurmeetgupta22
+#
+# What winget says of DynamicNotch (a template: see gurmeetgupta22.DynamicNotch.yaml).
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: gurmeetgupta22.DynamicNotch
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: gurmeetgupta22
+PublisherUrl: https://github.com/gurmeetgupta22
+PublisherSupportUrl: https://github.com/gurmeetgupta22/DynamicNotch/issues
+Author: gurmeetgupta22
+PackageName: DynamicNotch
+PackageUrl: https://github.com/gurmeetgupta22/DynamicNotch
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/gurmeetgupta22/DynamicNotch/blob/main/LICENSE
+Copyright: Copyright (C) 2026 gurmeetgupta22
+ShortDescription: A dynamic island at the top of the screen, for Windows 11.
+Description: |-
+  Music with synced lyrics, calls, notifications, a focus timer, reminders, a calendar that tells you when to join
+  a meeting, a clipboard shelf, app usage, Claude Code and Codex asking you right there, and an assistant, in an
+  island at the top of your screen. Free software.
+Tags:
+  - dynamic-island
+  - notch
+  - music
+  - lyrics
+  - notifications
+  - timer
+  - calendar
+  - clipboard
+ReleaseNotesUrl: https://github.com/gurmeetgupta22/DynamicNotch/releases/tag/v__VERSION__
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

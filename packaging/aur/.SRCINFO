@@ -1,0 +1,27 @@
+pkgbase = dynamicnotch-bin
+	pkgdesc = A notch-style island for the GNOME Shell top bar: music with synced lyrics, calls, a focus timer, a calendar, a file shelf, app usage and a voice assistant
+	pkgver = 1.8.1
+	pkgrel = 1
+	url = https://github.com/gurmeetgupta22/DynamicNotch
+	install = dynamicnotch-bin.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = OFL-1.1
+	depends = gnome-shell>=1:46
+	depends = dconf
+	depends = gtk4
+	depends = glib2
+	depends = pango
+	depends = gdk-pixbuf2
+	depends = gcc-libs
+	depends = glibc
+	depends = bash
+	optdepends = vulkan-icd-loader: speech recognition on the graphics card, else on the processor
+	provides = dynamicnotch
+	conflicts = dynamicnotch
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/gurmeetgupta22/DynamicNotch/releases/download/v1.8.1/DynamicNotch-1.8.1-x86_64-linux.tar.gz
+	sha256sums_x86_64 = ebcc7d5a2dd1707591eb93c8719094ad76fdbeb8d2d41b2ebf6f87dcd0185b2a
+
+pkgname = dynamicnotch-bin

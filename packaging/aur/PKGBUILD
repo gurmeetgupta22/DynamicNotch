@@ -1,0 +1,48 @@
+# Maintainer: gurmeetgupta22 <gurmeetgupta22@users.noreply.github.com>
+# DynamicNotch from its release tarball, with the programs GitHub Actions built. After a release,
+# `./update.sh <version>` sets the version and checksum here and in .SRCINFO.
+
+pkgname=dynamicnotch-bin
+pkgver=1.8.1
+pkgrel=1
+pkgdesc='A notch-style island for the GNOME Shell top bar: music with synced lyrics, calls, a focus timer, a calendar, a file shelf, app usage and a voice assistant'
+arch=('x86_64')
+url='https://github.com/gurmeetgupta22/DynamicNotch'
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('gnome-shell>=1:46' 'dconf' 'gtk4' 'glib2' 'pango' 'gdk-pixbuf2' 'gcc-libs' 'glibc' 'bash')
+optdepends=('vulkan-icd-loader: speech recognition on the graphics card, else on the processor')
+provides=('dynamicnotch')
+conflicts=('dynamicnotch')
+options=('!strip' '!debug')
+install=dynamicnotch-bin.install
+source_x86_64=("https://github.com/gurmeetgupta22/DynamicNotch/releases/download/v$pkgver/DynamicNotch-$pkgver-$CARCH-linux.tar.gz")
+sha256sums_x86_64=('ebcc7d5a2dd1707591eb93c8719094ad76fdbeb8d2d41b2ebf6f87dcd0185b2a')
+
+package() {
+  cd "DynamicNotch-$pkgver-$CARCH-linux"
+  local uuid=DynamicNotch@gurmeetgupta22.github.io
+
+  install -Dm755 -t "$pkgdir/usr/bin" bin/dynamicnotchd bin/dynamicnotch-shelf bin/dynamicnotch-whisper scripts/dynamicnotch-charge-limit
+  install -Dm755 scripts/setup-voice.sh "$pkgdir/usr/bin/dynamicnotch-setup-voice"
+
+  local ext="$pkgdir/usr/share/gnome-shell/extensions/$uuid"
+  install -d "$ext"
+  cp -r --no-preserve=ownership gnome-extension/. "$ext/"
+  # The settings schema goes where the system compiles it; the extension then finds it there.
+  install -Dm644 -t "$pkgdir/usr/share/glib-2.0/schemas" "$ext"/schemas/*.gschema.xml
+  rm -r "$ext/schemas"
+  chmod -R u=rwX,go=rX "$ext"
+
+  local service
+  for service in io.github.gurmeetgupta22.DynamicNotch.Daemon.service io.github.gurmeetgupta22.DynamicNotch.ShelfWindow.service dynamicnotchd.service; do
+    sed -e 's|@BINDIR@|/usr/bin|' -e 's|file://%h/.local/share/doc/DynamicNotch|file:///usr/share/doc/DynamicNotch|' \
+      "data/$service" > "$srcdir/$service"
+  done
+  install -Dm644 -t "$pkgdir/usr/share/dbus-1/services" \
+    "$srcdir/io.github.gurmeetgupta22.DynamicNotch.Daemon.service" "$srcdir/io.github.gurmeetgupta22.DynamicNotch.ShelfWindow.service"
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/user" "$srcdir/dynamicnotchd.service"
+
+  install -Dm644 -t "$pkgdir/usr/share/fonts/DynamicNotch" data/fonts/InterVariable.ttf
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE data/fonts/Inter-LICENSE.txt
+  install -Dm644 -t "$pkgdir/usr/share/doc/DynamicNotch" README.md CHANGELOG.md
+}

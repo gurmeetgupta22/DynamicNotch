@@ -1,0 +1,15 @@
+post_install() {
+  echo 'Log out and back in, then turn DynamicNotch on once as each user (in the Extensions app, or):'
+  echo '  gnome-extensions enable DynamicNotch@gurmeetgupta22.github.io'
+  echo 'For the voice assistant, each user also runs dynamicnotch-setup-voice once.'
+}
+
+post_upgrade() {
+  echo 'Log out and back in so GNOME Shell loads the new DynamicNotch.'
+}
+
+pre_remove() {
+  echo "DynamicNotch's alert hooks stay in Claude Code's and Codex's settings, calling the removed dynamicnotchd."
+  echo "Each user who ran DynamicNotch runs 'dynamicnotchd --unhook-all' before removing dynamicnotch-bin"
+  echo "(afterwards: reinstall it, run that, then remove it again)."
+}

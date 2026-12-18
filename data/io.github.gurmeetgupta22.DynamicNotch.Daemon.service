@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=io.github.gurmeetgupta22.DynamicNotch.Daemon
+Exec=@BINDIR@/dynamicnotchd
+SystemdService=dynamicnotchd.service
